@@ -1,1 +1,117 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🥇 XAUUSD Signal Sender</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Sarabun:wght@300;400;600&display=swap');
+:root{--gold:#FFD700;--gold2:#FFA500;--dark:#0a0a0f;--dark2:#111118;--card:#16161f;--border:#2a2a3a;--green:#00ff88;--red:#ff4466;--text:#e0e0f0;--muted:#666680}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--dark);color:var(--text);font-family:'Sarabun',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px;background-image:radial-gradient(ellipse at 20% 20%,rgba(255,215,0,0.04) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(255,100,0,0.04) 0%,transparent 50%)}
+.header{text-align:center;margin-bottom:28px}
+.header h1{font-family:'Orbitron',monospace;font-size:22px;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px;margin-bottom:4px}
+.header p{font-size:13px;color:var(--muted);letter-spacing:1px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;width:100%;max-width:420px;margin-bottom:16px}
+.card-title{font-family:'Orbitron',monospace;font-size:11px;color:var(--gold);letter-spacing:2px;margin-bottom:16px;text-transform:uppercase}
+.signal-type{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.type-btn{padding:14px;border-radius:10px;border:2px solid var(--border);background:transparent;cursor:pointer;font-family:'Orbitron',monospace;font-size:14px;font-weight:700;letter-spacing:1px;transition:all 0.2s;color:var(--muted)}
+.type-btn.buy{border-color:rgba(0,255,136,0.3)}
+.type-btn.sell{border-color:rgba(255,68,102,0.3)}
+.type-btn.buy.active{background:rgba(0,255,136,0.15);border-color:var(--green);color:var(--green);box-shadow:0 0 20px rgba(0,255,136,0.2)}
+.type-btn.sell.active{background:rgba(255,68,102,0.15);border-color:var(--red);color:var(--red);box-shadow:0 0 20px rgba(255,68,102,0.2)}
+.input-group{margin-bottom:14px}
+.input-group label{display:block;font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:6px;text-transform:uppercase}
+.input-group input{width:100%;background:var(--dark2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;color:var(--text);font-family:'Orbitron',monospace;font-size:15px;outline:none;transition:border-color 0.2s}
+.input-group input:focus{border-color:var(--gold)}
+.input-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.score-display{text-align:center;margin-bottom:14px}
+.score-num{font-family:'Orbitron',monospace;font-size:42px;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.score-label{font-size:11px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+input[type="range"]{width:100%;accent-color:var(--gold);height:4px;margin-top:10px}
+.preview-box{background:var(--dark2);border:1px solid var(--border);border-radius:10px;padding:16px;font-family:monospace;font-size:13px;line-height:1.8;color:var(--text);white-space:pre-wrap;word-break:break-word;min-height:120px}
+.send-btn{width:100%;max-width:420px;padding:18px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-family:'Orbitron',monospace;font-size:15px;font-weight:900;letter-spacing:2px;cursor:pointer;transition:all 0.2s}
+.send-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,215,0,0.4)}
+.send-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.status{text-align:center;margin-top:14px;font-size:14px;min-height:22px}
+.status.success{color:var(--green)}
+.status.error{color:var(--red)}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>⚡ XAUUSD SIGNAL</h1>
+<p>GOLD SPOT · MT5 · TELEGRAM</p>
+</div>
+<div class="card">
+<div class="card-title">📌 ประเภทสัญญาณ</div>
+<div class="signal-type">
+<button class="type-btn buy active" onclick="setType('BUY LIMIT',event)">📈 BUY LIMIT</button>
+<button class="type-btn sell" onclick="setType('SELL LIMIT',event)">📉 SELL LIMIT</button>
+</div>
+<div class="input-row">
+<div class="input-group"><label>Entry Price</label><input type="number" id="entry" placeholder="4563.00" step="0.01"></div>
+<div class="input-group"><label>Lot Size</label><input type="number" id="lot" placeholder="0.1" step="0.01" value="0.1"></div>
+</div>
+<div class="input-row">
+<div class="input-group"><label>🛑 Stop Loss</label><input type="number" id="sl" placeholder="4555.00" step="0.01"></div>
+<div class="input-group"><label>🎯 Take Profit</label><input type="number" id="tp" placeholder="4578.00" step="0.01"></div>
+</div>
+</div>
+<div class="card">
+<div class="card-title">⭐ คะแนนความเชี่ยวชาญ</div>
+<div class="score-display">
+<div class="score-num" id="scoreNum">8.0</div>
+<div class="score-label">OUT OF 10</div>
+</div>
+<input type="range" id="score" min="75" max="100" value="80" step="5" oninput="updateScore(this.value)">
+</div>
+<div class="card">
+<div class="card-title">👁 ตัวอย่างข้อความ Telegram</div>
+<div class="preview-box" id="preview">กรอกข้อมูลด้านบนเพื่อดูตัวอย่าง...</div>
+</div>
+<button class="send-btn" id="sendBtn" onclick="sendSignal()">📡 ส่งสัญญาณไป Telegram</button>
+<div class="status" id="status"></div>
+<script>
+const TOKEN='8701042324:AAG2itGT79ruJ00--HMc1Wo_3cJyhD-Rbnc';
+const CHAT_ID='8388289606';
+let currentType='BUY LIMIT';
+function setType(type,e){currentType=type;document.querySelectorAll('.type-btn').forEach(b=>b.classList.remove('active'));e.target.classList.add('active');updatePreview()}
+function updateScore(val){const score=(val/10).toFixed(1);document.getElementById('scoreNum').textContent=score;updatePreview()}
+function updatePreview(){
+const entry=document.getElementById('entry').value;
+const sl=document.getElementById('sl').value;
+const tp=document.getElementById('tp').value;
+const lot=document.getElementById('lot').value;
+const score=(document.getElementById('score').value/10).toFixed(1);
+const typeColor=currentType==='BUY LIMIT'?'🟢':'🔴';
+const typeEmoji=currentType==='BUY LIMIT'?'📈':'📉';
+if(!entry&&!sl&&!tp){document.getElementById('preview').textContent='กรอกข้อมูลด้านบนเพื่อดูตัวอย่าง...';return}
+const now=new Date().toLocaleString('th-TH',{timeZone:'Asia/Bangkok'});
+const msg=`🥇 XAUUSD SIGNAL\n${typeColor} ${typeEmoji} ${currentType}\n━━━━━━━━━━━━━━\n📌 Entry: ${entry}\n📦 Lot: ${lot}\n🛑 SL: ${sl}\n🎯 TP: ${tp}\n━━━━━━━━━━━━━━\n⭐ Score: ${score}/10\n🕐 ${now}\n━━━━━━━━━━━━━━\n⚡ by @goldendxauusdmty_bot`;
+document.getElementById('preview').textContent=msg}
+['entry','sl','tp','lot'].forEach(id=>{document.getElementById(id).addEventListener('input',updatePreview)});
+async function sendSignal(){
+const entry=document.getElementById('entry').value;
+const sl=document.getElementById('sl').value;
+const tp=document.getElementById('tp').value;
+const lot=document.getElementById('lot').value;
+const score=(document.getElementById('score').value/10).toFixed(1);
+if(!entry||!sl||!tp){document.getElementById('status').textContent='⚠️ กรอก Entry, SL, TP ก่อนนะครับ';document.getElementById('status').className='status error';return}
+const btn=document.getElementById('sendBtn');
+btn.disabled=true;btn.textContent='📡 กำลังส่ง...';
+const typeColor=currentType==='BUY LIMIT'?'🟢':'🔴';
+const typeEmoji=currentType==='BUY LIMIT'?'📈':'📉';
+const now=new Date().toLocaleString('th-TH',{timeZone:'Asia/Bangkok'});
+const msg=`🥇 XAUUSD SIGNAL\n${typeColor} ${typeEmoji} ${currentType}\n━━━━━━━━━━━━━━\n📌 Entry: ${entry}\n📦 Lot: ${lot}\n🛑 SL: ${sl}\n🎯 TP: ${tp}\n━━━━━━━━━━━━━━\n⭐ Score: ${score}/10\n🕐 ${now}\n━━━━━━━━━━━━━━\n⚡ by @goldendxauusdmty_bot`;
+try{
+const res=await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CHAT_ID,text:msg})});
+const data=await res.json();
+if(data.ok){document.getElementById('status').textContent='✅ ส่งสำเร็จแล้วครับ!';document.getElementById('status').className='status success'}
+else{throw new Error(data.description)}
+}catch(err){document.getElementById('status').textContent='❌ ส่งไม่ได้: '+err.message;document.getElementById('status').className='status error'}
+btn.disabled=false;btn.textContent='📡 ส่งสัญญาณไป Telegram'}
+</script>
+</body>
+</html>
 
