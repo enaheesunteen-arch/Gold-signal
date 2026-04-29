@@ -1,117 +1,196 @@
 <!DOCTYPE html>
+
 <html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🥇 XAUUSD Signal Sender</title>
+<title>🔔 Gold Price Alert</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Sarabun:wght@300;400;600&display=swap');
 :root{--gold:#FFD700;--gold2:#FFA500;--dark:#0a0a0f;--dark2:#111118;--card:#16161f;--border:#2a2a3a;--green:#00ff88;--red:#ff4466;--text:#e0e0f0;--muted:#666680}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--dark);color:var(--text);font-family:'Sarabun',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px;background-image:radial-gradient(ellipse at 20% 20%,rgba(255,215,0,0.04) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(255,100,0,0.04) 0%,transparent 50%)}
-.header{text-align:center;margin-bottom:28px}
-.header h1{font-family:'Orbitron',monospace;font-size:22px;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px;margin-bottom:4px}
-.header p{font-size:13px;color:var(--muted);letter-spacing:1px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;width:100%;max-width:420px;margin-bottom:16px}
-.card-title{font-family:'Orbitron',monospace;font-size:11px;color:var(--gold);letter-spacing:2px;margin-bottom:16px;text-transform:uppercase}
-.signal-type{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
-.type-btn{padding:14px;border-radius:10px;border:2px solid var(--border);background:transparent;cursor:pointer;font-family:'Orbitron',monospace;font-size:14px;font-weight:700;letter-spacing:1px;transition:all 0.2s;color:var(--muted)}
-.type-btn.buy{border-color:rgba(0,255,136,0.3)}
-.type-btn.sell{border-color:rgba(255,68,102,0.3)}
-.type-btn.buy.active{background:rgba(0,255,136,0.15);border-color:var(--green);color:var(--green);box-shadow:0 0 20px rgba(0,255,136,0.2)}
-.type-btn.sell.active{background:rgba(255,68,102,0.15);border-color:var(--red);color:var(--red);box-shadow:0 0 20px rgba(255,68,102,0.2)}
-.input-group{margin-bottom:14px}
-.input-group label{display:block;font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:6px;text-transform:uppercase}
-.input-group input{width:100%;background:var(--dark2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;color:var(--text);font-family:'Orbitron',monospace;font-size:15px;outline:none;transition:border-color 0.2s}
+.header{text-align:center;margin-bottom:24px}
+.header h1{font-family:'Orbitron',monospace;font-size:20px;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px;margin-bottom:4px}
+.header p{font-size:12px;color:var(--muted);letter-spacing:1px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;width:100%;max-width:420px;margin-bottom:14px}
+.card-title{font-family:'Orbitron',monospace;font-size:11px;color:var(--gold);letter-spacing:2px;margin-bottom:14px;text-transform:uppercase}
+.live-price{text-align:center}
+.live-num{font-family:'Orbitron',monospace;font-size:40px;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.live-sub{display:flex;justify-content:center;gap:16px;margin-top:6px}
+.live-sub span{font-size:12px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.tab{padding:10px;border-radius:8px;border:2px solid var(--border);background:transparent;cursor:pointer;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;color:var(--muted);transition:all 0.2s;letter-spacing:1px}
+.tab.active{background:rgba(255,215,0,0.1);border-color:var(--gold);color:var(--gold)}
+.dir-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.dir-btn{padding:11px;border-radius:8px;border:2px solid var(--border);background:transparent;cursor:pointer;font-family:'Orbitron',monospace;font-size:12px;font-weight:700;transition:all 0.2s;color:var(--muted)}
+.dir-btn.above.active{background:rgba(0,255,136,0.15);border-color:var(--green);color:var(--green)}
+.dir-btn.below.active{background:rgba(255,68,102,0.15);border-color:var(--red);color:var(--red)}
+.input-group{margin-bottom:12px}
+.input-group label{display:block;font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:5px;text-transform:uppercase}
+.input-group input{width:100%;background:var(--dark2);border:1px solid var(--border);border-radius:8px;padding:11px 14px;color:var(--text);font-family:'Orbitron',monospace;font-size:15px;outline:none;transition:border-color 0.2s}
 .input-group input:focus{border-color:var(--gold)}
-.input-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.score-display{text-align:center;margin-bottom:14px}
-.score-num{font-family:'Orbitron',monospace;font-size:42px;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
-.score-label{font-size:11px;color:var(--muted);letter-spacing:2px;margin-top:4px}
-input[type="range"]{width:100%;accent-color:var(--gold);height:4px;margin-top:10px}
-.preview-box{background:var(--dark2);border:1px solid var(--border);border-radius:10px;padding:16px;font-family:monospace;font-size:13px;line-height:1.8;color:var(--text);white-space:pre-wrap;word-break:break-word;min-height:120px}
-.send-btn{width:100%;max-width:420px;padding:18px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-family:'Orbitron',monospace;font-size:15px;font-weight:900;letter-spacing:2px;cursor:pointer;transition:all 0.2s}
-.send-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,215,0,0.4)}
-.send-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
-.status{text-align:center;margin-top:14px;font-size:14px;min-height:22px}
-.status.success{color:var(--green)}
-.status.error{color:var(--red)}
+.note-input input{font-family:'Sarabun',sans-serif!important;font-size:14px!important}
+.add-btn{width:100%;max-width:420px;padding:16px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-family:'Orbitron',monospace;font-size:14px;font-weight:900;letter-spacing:2px;cursor:pointer;transition:all 0.2s;margin-bottom:14px}
+.add-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,215,0,0.35)}
+.section-title{font-family:'Orbitron',monospace;font-size:11px;color:var(--gold);letter-spacing:2px;margin-bottom:10px;width:100%;max-width:420px}
+.alert-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:13px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;width:100%;max-width:420px}
+.alert-info .main{font-family:'Orbitron',monospace;font-size:13px}
+.alert-info .sub{font-size:11px;color:var(--muted);margin-top:3px}
+.alert-right{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.badge{font-size:10px;padding:3px 8px;border-radius:20px;font-weight:700;white-space:nowrap}
+.badge-watch{background:rgba(255,215,0,0.12);color:var(--gold);border:1px solid rgba(255,215,0,0.4)}
+.badge-cool{background:rgba(0,255,136,0.12);color:var(--green);border:1px solid rgba(0,255,136,0.4)}
+.del-btn{background:rgba(255,68,102,0.12);border:1px solid rgba(255,68,102,0.4);color:var(--red);border-radius:6px;padding:4px 9px;font-size:11px;cursor:pointer;white-space:nowrap}
+.status-bar{width:100%;max-width:420px;text-align:center;min-height:20px;font-size:13px;margin-bottom:10px}
+.status-bar.success{color:var(--green)}
+.status-bar.error{color:var(--red)}
+.status-bar.info{color:var(--gold)}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:20px;width:100%;max-width:420px}
 </style>
 </head>
 <body>
+
 <div class="header">
-<h1>⚡ XAUUSD SIGNAL</h1>
-<p>GOLD SPOT · MT5 · TELEGRAM</p>
+  <h1>🔔 GOLD ALERT</h1>
+  <p>XAUUSD · แจ้งเตือนทุกครั้งที่ถึงราคา</p>
 </div>
+
 <div class="card">
-<div class="card-title">📌 ประเภทสัญญาณ</div>
-<div class="signal-type">
-<button class="type-btn buy active" onclick="setType('BUY LIMIT',event)">📈 BUY LIMIT</button>
-<button class="type-btn sell" onclick="setType('SELL LIMIT',event)">📉 SELL LIMIT</button>
+  <div class="card-title">📡 ราคาทองตอนนี้</div>
+  <div class="live-price">
+    <div class="live-num" id="livePrice">---.--</div>
+    <div class="live-sub">
+      <span id="liveChange">การเปลี่ยนแปลง: --</span>
+      <span id="liveTime">กำลังดึงราคา...</span>
+    </div>
+  </div>
 </div>
-<div class="input-row">
-<div class="input-group"><label>Entry Price</label><input type="number" id="entry" placeholder="4563.00" step="0.01"></div>
-<div class="input-group"><label>Lot Size</label><input type="number" id="lot" placeholder="0.1" step="0.01" value="0.1"></div>
-</div>
-<div class="input-row">
-<div class="input-group"><label>🛑 Stop Loss</label><input type="number" id="sl" placeholder="4555.00" step="0.01"></div>
-<div class="input-group"><label>🎯 Take Profit</label><input type="number" id="tp" placeholder="4578.00" step="0.01"></div>
-</div>
-</div>
+
 <div class="card">
-<div class="card-title">⭐ คะแนนความเชี่ยวชาญ</div>
-<div class="score-display">
-<div class="score-num" id="scoreNum">8.0</div>
-<div class="score-label">OUT OF 10</div>
+  <div class="card-title">🎯 ตั้งการแจ้งเตือน</div>
+  <div class="tabs">
+    <button class="tab active" onclick="setTab('price',event)">💰 ราคาถึง</button>
+    <button class="tab" onclick="setTab('pct',event)">📊 เปลี่ยน %</button>
+  </div>
+  <div class="dir-btns">
+    <button class="dir-btn above active" onclick="setDir('above',event)">📈 ขึ้นถึง</button>
+    <button class="dir-btn below" onclick="setDir('below',event)">📉 ลงถึง</button>
+  </div>
+  <div class="input-group">
+    <label id="inputLabel">ราคาเป้าหมาย (USD)</label>
+    <input type="number" id="targetVal" placeholder="4580.00" step="0.01">
+  </div>
+  <div class="input-group note-input">
+    <label>หมายเหตุ (ไม่บังคับ)</label>
+    <input type="text" id="alertNote" placeholder="เช่น แนวต้าน / Entry">
+  </div>
 </div>
-<input type="range" id="score" min="75" max="100" value="80" step="5" oninput="updateScore(this.value)">
-</div>
-<div class="card">
-<div class="card-title">👁 ตัวอย่างข้อความ Telegram</div>
-<div class="preview-box" id="preview">กรอกข้อมูลด้านบนเพื่อดูตัวอย่าง...</div>
-</div>
-<button class="send-btn" id="sendBtn" onclick="sendSignal()">📡 ส่งสัญญาณไป Telegram</button>
-<div class="status" id="status"></div>
+
+<div class="status-bar" id="statusBar"></div>
+<button class="add-btn" onclick="addAlert()">🔔 เพิ่มการแจ้งเตือน</button>
+
+<div class="section-title">📋 รายการแจ้งเตือน</div>
+<div id="alertList"><div class="empty">ยังไม่มีการแจ้งเตือนครับ</div></div>
+
 <script>
 const TOKEN='8701042324:AAG2itGT79ruJ00--HMc1Wo_3cJyhD-Rbnc';
 const CHAT_ID='8388289606';
-let currentType='BUY LIMIT';
-function setType(type,e){currentType=type;document.querySelectorAll('.type-btn').forEach(b=>b.classList.remove('active'));e.target.classList.add('active');updatePreview()}
-function updateScore(val){const score=(val/10).toFixed(1);document.getElementById('scoreNum').textContent=score;updatePreview()}
-function updatePreview(){
-const entry=document.getElementById('entry').value;
-const sl=document.getElementById('sl').value;
-const tp=document.getElementById('tp').value;
-const lot=document.getElementById('lot').value;
-const score=(document.getElementById('score').value/10).toFixed(1);
-const typeColor=currentType==='BUY LIMIT'?'🟢':'🔴';
-const typeEmoji=currentType==='BUY LIMIT'?'📈':'📉';
-if(!entry&&!sl&&!tp){document.getElementById('preview').textContent='กรอกข้อมูลด้านบนเพื่อดูตัวอย่าง...';return}
-const now=new Date().toLocaleString('th-TH',{timeZone:'Asia/Bangkok'});
-const msg=`🥇 XAUUSD SIGNAL\n${typeColor} ${typeEmoji} ${currentType}\n━━━━━━━━━━━━━━\n📌 Entry: ${entry}\n📦 Lot: ${lot}\n🛑 SL: ${sl}\n🎯 TP: ${tp}\n━━━━━━━━━━━━━━\n⭐ Score: ${score}/10\n🕐 ${now}\n━━━━━━━━━━━━━━\n⚡ by @goldendxauusdmty_bot`;
-document.getElementById('preview').textContent=msg}
-['entry','sl','tp','lot'].forEach(id=>{document.getElementById(id).addEventListener('input',updatePreview)});
-async function sendSignal(){
-const entry=document.getElementById('entry').value;
-const sl=document.getElementById('sl').value;
-const tp=document.getElementById('tp').value;
-const lot=document.getElementById('lot').value;
-const score=(document.getElementById('score').value/10).toFixed(1);
-if(!entry||!sl||!tp){document.getElementById('status').textContent='⚠️ กรอก Entry, SL, TP ก่อนนะครับ';document.getElementById('status').className='status error';return}
-const btn=document.getElementById('sendBtn');
-btn.disabled=true;btn.textContent='📡 กำลังส่ง...';
-const typeColor=currentType==='BUY LIMIT'?'🟢':'🔴';
-const typeEmoji=currentType==='BUY LIMIT'?'📈':'📉';
-const now=new Date().toLocaleString('th-TH',{timeZone:'Asia/Bangkok'});
-const msg=`🥇 XAUUSD SIGNAL\n${typeColor} ${typeEmoji} ${currentType}\n━━━━━━━━━━━━━━\n📌 Entry: ${entry}\n📦 Lot: ${lot}\n🛑 SL: ${sl}\n🎯 TP: ${tp}\n━━━━━━━━━━━━━━\n⭐ Score: ${score}/10\n🕐 ${now}\n━━━━━━━━━━━━━━\n⚡ by @goldendxauusdmty_bot`;
-try{
-const res=await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CHAT_ID,text:msg})});
-const data=await res.json();
-if(data.ok){document.getElementById('status').textContent='✅ ส่งสำเร็จแล้วครับ!';document.getElementById('status').className='status success'}
-else{throw new Error(data.description)}
-}catch(err){document.getElementById('status').textContent='❌ ส่งไม่ได้: '+err.message;document.getElementById('status').className='status error'}
-btn.disabled=false;btn.textContent='📡 ส่งสัญญาณไป Telegram'}
+let currentDir='above',currentTab='price',alerts=[],currentPrice=0,basePrice=0,priceInterval=null;
+
+function setTab(tab,e){currentTab=tab;document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));e.target.classList.add('active');document.getElementById('inputLabel').textContent=tab==='price'?'ราคาเป้าหมาย (USD)':'การเปลี่ยนแปลง (%)';document.getElementById('targetVal').placeholder=tab==='price'?'4580.00':'1.5'}
+function setDir(dir,e){currentDir=dir;document.querySelectorAll('.dir-btn').forEach(b=>b.classList.remove('active'));e.target.classList.add('active')}
+
+async function fetchPrice(){
+  try{
+    const res=await fetch('https://query1.finance.yahoo.com/v8/finance/chart/GC=F?interval=1m&range=1d');
+    const data=await res.json();
+    const meta=data.chart.result[0].meta;
+    currentPrice=meta.regularMarketPrice;
+    const prev=meta.chartPreviousClose||currentPrice;
+    if(basePrice===0)basePrice=prev;
+    const change=currentPrice-prev;
+    const pct=((change/prev)*100).toFixed(2);
+    const sign=change>=0?'+':'';
+    document.getElementById('livePrice').textContent=currentPrice.toFixed(2);
+    document.getElementById('liveChange').textContent=`${sign}${change.toFixed(2)} (${sign}${pct}%)`;
+    document.getElementById('liveChange').style.color=change>=0?'var(--green)':'var(--red)';
+    document.getElementById('liveTime').textContent=new Date().toLocaleTimeString('th-TH');
+    checkAlerts();
+  }catch(e){document.getElementById('liveTime').textContent='ดึงราคาไม่ได้...'}
+}
+
+function addAlert(){
+  const val=parseFloat(document.getElementById('targetVal').value);
+  const note=document.getElementById('alertNote').value||'';
+  if(!val||val<=0){showStatus('⚠️ กรอกค่าเป้าหมายก่อนนะครับ','error');return}
+  alerts.push({id:Date.now(),type:currentTab,dir:currentDir,target:val,note,cooldown:false,triggerCount:0});
+  renderAlerts();
+  showStatus('✅ ตั้งแจ้งเตือนแล้ว กำลังจับตาดูอยู่ครับ...','info');
+  document.getElementById('targetVal').value='';
+  document.getElementById('alertNote').value='';
+}
+
+function checkAlerts(){
+  if(currentPrice===0)return;
+  alerts.forEach(a=>{
+    if(a.cooldown)return;
+    let hit=false;
+    if(a.type==='price'){
+      hit=a.dir==='above'?currentPrice>=a.target:currentPrice<=a.target;
+    }else{
+      const pct=Math.abs(((currentPrice-basePrice)/basePrice)*100);
+      const dir=currentPrice>=basePrice?'above':'below';
+      hit=dir===a.dir&&pct>=a.target;
+    }
+    if(hit){
+      a.cooldown=true;
+      a.triggerCount++;
+      sendTelegramAlert(a);
+      renderAlerts();
+      setTimeout(()=>{a.cooldown=false;renderAlerts();},60000);
+    }
+  });
+}
+
+async function sendTelegramAlert(a){
+  const dirText=a.dir==='above'?'📈 ขึ้นถึง':'📉 ลงถึง';
+  const typeText=a.type==='price'?`ราคา ${a.target.toFixed(2)}`:`เปลี่ยน ${a.target}%`;
+  const now=new Date().toLocaleString('th-TH',{timeZone:'Asia/Bangkok'});
+  const msg=`🔔 GOLD PRICE ALERT!\n━━━━━━━━━━━━━━\n${dirText} ${typeText}\n💰 ราคาปัจจุบัน: ${currentPrice.toFixed(2)}\n📝 หมายเหตุ: ${a.note||'-'}\n🔁 แจ้งครั้งที่: ${a.triggerCount}\n🕐 ${now}\n━━━━━━━━━━━━━━\n⚡ by @goldendxauusdmty_bot`;
+  try{
+    await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CHAT_ID,text:msg})});
+    showStatus(`🎉 แจ้งเตือนส่งแล้ว! ราคาถึง ${currentPrice.toFixed(2)}`,'success');
+  }catch(e){showStatus('❌ ส่ง Telegram ไม่ได้','error')}
+}
+
+function deleteAlert(id){
+  alerts=alerts.filter(a=>a.id!==id);
+  renderAlerts();
+}
+
+function renderAlerts(){
+  const list=document.getElementById('alertList');
+  if(alerts.length===0){list.innerHTML='<div class="empty">ยังไม่มีการแจ้งเตือนครับ</div>';return}
+  list.innerHTML=alerts.map(a=>`
+    <div class="alert-item">
+      <div class="alert-info">
+        <div class="main">${a.dir==='above'?'📈':'📉'} ${a.type==='price'?a.target.toFixed(2):a.target+'%'}</div>
+        <div class="sub">${a.type==='price'?'ราคาถึง':'เปลี่ยน%'} · แจ้งแล้ว ${a.triggerCount} ครั้ง · ${a.note||'-'}</div>
+      </div>
+      <div class="alert-right">
+        <span class="badge ${a.cooldown?'badge-cool':'badge-watch'}">${a.cooldown?'✅ รอ reset':'👁 จับตาดู'}</span>
+        <button class="del-btn" onclick="deleteAlert(${a.id})">ลบ</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function showStatus(msg,type){const el=document.getElementById('statusBar');el.textContent=msg;el.className=`status-bar ${type}`}
+
+fetchPrice();
+priceInterval=setInterval(fetchPrice,10000);
 </script>
+
 </body>
 </html>
-
